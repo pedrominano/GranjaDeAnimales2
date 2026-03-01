@@ -15,7 +15,23 @@ public abstract class Animal {
     private LocalDate fechaNacimiento;
     private char sexo;
     private double peso;
-
+    
+    /**
+     * Constructor de la clase Animal.
+     * Crea un nuevo objeto Animal con un código identificativo, fecha de nacimiento, sexo y peso.
+     * Realiza validaciones sobre los parámetros:
+     * El código debe tener exactamente 5 caracteres que sean dígitos (0-9) o letras minúsculas (a-z)
+     * El sexo debe ser 'M' (hembra) o 'H' (macho).
+     * El peso debe ser un valor positivo mayor que cero.
+     * La fecha de nacimiento debe estar en formato ISO-8601 (yyyy-MM-dd) válido.
+     * Si algún parámetro no cumple estas condiciones, se lanza una excepción IllegalArgumentException
+     * 
+     * @param codigo El código identificativo del animal, compuesto por 5 caracteres alfanuméricos en minúscula
+     * @param fechaNacimiento La fecha de nacimiento del animal en formato "yyyy-MM-dd"
+     * @param sexo El sexo del animal, 'M' para hembra o 'H' para macho
+     * @param peso El peso del animal en kilogramos, debe ser mayor que 0
+     * @throws IllegalArgumentException si el código no cumple el patrón, el sexo es incorrecto, el peso no es positivo o la fecha no tiene un formato válido.
+     */
     public Animal(String codigo, String fechaNacimiento, char sexo, double peso) {
 
         LocalDate fecha;
