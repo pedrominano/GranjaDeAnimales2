@@ -28,7 +28,7 @@ public abstract class Animal {
      * 
      * @param codigo El código identificativo del animal, compuesto por 5 caracteres alfanuméricos en minúscula
      * @param fechaNacimiento La fecha de nacimiento del animal en formato "yyyy-MM-dd"
-     * @param sexo El sexo del animal, 'M' para hembra o 'H' para macho
+     * @param sexo El sexo del animal, 'M' para macho o 'H' para hembra
      * @param peso El peso del animal en kilogramos, debe ser mayor que 0
      * @throws IllegalArgumentException si el código no cumple el patrón, el sexo es incorrecto, el peso no es positivo o la fecha no tiene un formato válido.
      */
@@ -51,11 +51,20 @@ public abstract class Animal {
             this.peso = peso;
         }
     }
-
+    
+    /**
+     * Método para obtener el código del animal
+     * @return codigo Devuelve el código del animal
+     */
     public String getCodigo() {
         return codigo;
     }
-
+    
+    /**
+     * Método para modificar el código de animal
+     * @param codigo El código del animal formado por 5 caracteres entre números y letras minúsculas.
+     * @throws IllegalArgumentException si el código no cumple el patrón.
+     */
     public void setCodigo(String codigo) {
         if (!codigo.matches("[0-9a-z]{5}")) {
             throw new IllegalArgumentException();
@@ -63,11 +72,20 @@ public abstract class Animal {
             this.codigo = codigo;
         }
     }
-
+    
+    /**
+     * Método para obtener la fecha de nacimiento del animal
+     * @return fechaNacimiento Devuelve la fecha de nacimiento del animal en formato fecha local.
+     */
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
 
+    /**
+     * Método para modificar la fecha de nacimiento del animal
+     * @param fechaNacimiento Fecha de nacimiento del animal en formato "yyyy-MM-dd".
+     * @throws IllegalArgumentException la fecha no tiene un formato válido.
+     */
     public void setFechaNacimiento(String fechaNacimiento) {
         LocalDate fecha;
 
@@ -79,11 +97,19 @@ public abstract class Animal {
 
         this.fechaNacimiento = fecha;
     }
-
+    
+    /**
+     * Método para obtener el sexo del animal
+     * @return sexo Devuelve el sexo indicado del animal.
+     */
     public char getSexo() {
         return sexo;
     }
-
+    
+    /**
+     * Método para modificar el sexo del animal.
+     * @param sexo El sexo del animal. Debe introducirse "M" para macho o "H" para hembra.
+     */
     public void setSexo(char sexo) {
         if ((sexo != 'M' && sexo != 'H')) {
             throw new IllegalArgumentException();
@@ -91,11 +117,20 @@ public abstract class Animal {
             this.sexo = sexo;
         }
     }
-
+    
+    /**
+     * Método para obtener el peso del animal
+     * @return peso Devuelve el peso del animal positivo y mayor que 0.
+     */
     public double getPeso() {
         return peso;
     }
 
+    /**
+     * Método para modificar el peso del animal
+     * @param peso Peso del animal. Debe ser positivo y mayor que 0.
+     * @throws IllegalArgumentException si el peso no cumple con los requisitos de ser positivo y mayor que 0.
+     */
     public void setPeso(double peso) {
         if (peso <= 0) {
             throw new IllegalArgumentException();
@@ -104,6 +139,10 @@ public abstract class Animal {
         }
     }
 
+    /**
+     * Método que genera un código largo único basado en el código y fecha de nacimiento del animal. 
+     * @return hash Códígo único basado en el código del animal y su fecha de nacimiento.
+     */
     @Override
     public int hashCode() {
         int hash = 3;
@@ -114,6 +153,11 @@ public abstract class Animal {
         return hash;
     }
 
+    /**
+     * Método para comparar dos animales.
+     * @param obj Animal con el que se quiere comparar. Debe ser un objeto de la misma clase Animal.
+     * @return boolean Devuelve verdadero (true) si los dos animales son iguales. Devuelve falso si alguna de sus características (variables) entre ambos no es igual.
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -141,6 +185,10 @@ public abstract class Animal {
         return true;
     }
 
+    /**
+     * Método que devuelve una cadena de texto mostrando las características del animal.
+     * @return String Cadena de texto formada por la concatenación del código, fecha de nacimiento, sexo y peso, del animal.
+     */
     @Override
     public String toString() {
         return "Animal{" + "codigo=" + codigo + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", peso=" + peso + '}';
