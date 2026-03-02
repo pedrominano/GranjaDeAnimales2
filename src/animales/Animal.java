@@ -194,12 +194,28 @@ public abstract class Animal {
         return "Animal{" + "codigo=" + codigo + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", peso=" + peso + '}';
     }
 
+    /**
+     * Método abstracto para las subclases
+     * @return Devolverá el sonido específico de cada subclase de animal
+     */
     public abstract String hacerSonido();
 
+     /**
+     * Método abstracto para las subclases
+     * @return Devolverá el comportamiento de alegría específico de cada subclase de animal
+     */
     public abstract String alegrarse();
 
+    /**
+     * Método abstracto para las subclases
+     * @return Devolverá el comportamiento de enfado específico de cada subclase de animal
+     */
     public abstract String enfadarse();
 
+    /**
+     * Método abstracto para las subclases
+     * @return Devolverá el tipo específico de cada subclase de animal
+     */
     public abstract String queSoy();
 
 }
